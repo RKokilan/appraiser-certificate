@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appraiser Certificate - SBI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="controls">
+        <button class="secondary" onclick="addRow()">+ Add Row</button>
+        <button onclick="window.print()">🖨️ Print Certificate</button>
+    </div>
+
+    <div class="page">
+        <div class="header-title">APPRAISER CERTIFICATE</div>
+
+        <div class="top-row">
+            <div class="bank-info">
+                The Branch Manager<br>
+                State Bank of India<br>
+                NAGAPATTINAM - (00879) Branch
+            </div>
+            <div class="acc-box">
+                Acc No. <input type="text" class="inline-input" style="width: 130px; font-weight: bold;" >
+            </div>
+        </div>
+
+        <div class="body-text">
+            Dear Sir<br>
+            I here certify that the gold ornaments mentioned below belonging to Sri/Smt. 
+            <input type="text" class="inline-input" style="width: 220px;">
+            S/W/D of <input type="text" class="inline-input" style="width: 190px;">
+            Resident of <input type="text" class="inline-input" style="width: 230px;">
+            have been weighed and scrutinized by me on <input type="text" class="inline-input" style="width: 120px;">
+            and the exact weight, purity of the metal and market value of each item as on date are indicated below.
+        </div>
+
+        <div class="rate-row">
+            Market rate per gram: Rs. <input type="number" step="any" id="marketRate" class="inline-input" style="width: 120px; font-weight: bold;" oninput="calculateAll()">
+        </div>
+
+        <!-- Dropdown Suggestions from Image 1 -->
+        <datalist id="articleList">
+            <option value="Chain">
+            <option value="Chain No Hook">
+            <option value="Chain Broken">
+            <option value="Chain No Hook Broken">
+            <option value="Chain Stone">
+            <option value="Chain Stone Broken">
+        </datalist>
+
+        <table id="ornamentTable">
+            <thead>
+                <tr>
+                    <th style="width: 7%;">Sl.<br>No.</th>
+                    <th style="width: 31%;">Description of the Article</th>
+                    <th style="width: 11%;">Gross<br>weight</th>
+                    <th style="width: 16%;">Approximate<br>weight of the<br>precious<br>stones in the<br>ornaments (Grams)</th>
+                    <th style="width: 10%;">Purity<br>(Carat)</th>
+                    <th style="width: 11%;">Net<br>Weight<br>(Grams)</th>
+                    <th style="width: 14%;">Market<br>value Rs.</th>
+                </tr>
+            </thead>
+            <tbody id="tableBody">
+                <!-- Rows generated via script.js -->
+            </tbody>
+            <tfoot>
+                <tr class="total-row">
+                    <td></td>
+                    <td>Total</td>
+                    <td id="totalGross"></td>
+                    <td id="totalStone"></td>
+                    <td></td>
+                    <td id="totalNet"></td>
+                    <td id="totalValue"></td>
+                </tr>
+            </tfoot>
+        </table>
+
+        <div class="declaration">
+            I Solemnly declare that weight, purity of the gold ornaments/ Precious stones indicated above are correct and i under take to indemnify the bank against any loss it may sustain on account of any inaccuracy in the above appraisal.
+        </div>
+
+        <div class="footer-grid">
+            <div class="footer-left">
+                <div>
+                    Place: <strong>NAGAPATTINAM - (00879) Branch</strong><br><br>
+                    Date: <input type="text" id="certDate" class="inline-input" style="width: 130px;">
+                </div>
+                <div class="borrower-sign">
+                    Signature of the Borrower
+                </div>
+            </div>
+
+            <div class="footer-right">
+                <div>Your faithfully</div>
+                <div class="appraiser-name">T.BABU, Appraiser</div>
+                <div>(Regd.No.21176)</div>
+                <div>5/6,Eruthukkara south lane, Nagapattinam - 611 001.</div>
+                <div><strong>Cell : 94435 26661</strong></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
